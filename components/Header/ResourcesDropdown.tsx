@@ -31,7 +31,7 @@ const LEARN_ITEMS: MenuItem[] = [
   { title: 'Video tutorials', description: 'Watch the workflow, then build it', href: '/resource-video-tutorial', icon: Video },
   { title: 'Webinars and events', description: 'Live sessions and replays', href: '/resource-webinar-and-events', icon: Sparkles },
   { title: 'Glossary', description: 'Media and streaming terms, defined', href: '/resource-glossary', icon: Tag },
-  { title: 'Blog and insights', description: 'Operations, productivity, growth', href: '/resource-blogs-and-insights', icon: FileText },
+  { title: 'Blog', description: 'Operations, productivity, growth', href: '/blog', icon: FileText },
 ];
 
 const PROOF_ITEMS: MenuItem[] = [
