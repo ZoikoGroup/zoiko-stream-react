@@ -247,7 +247,7 @@ const MOBILE_CATEGORIES: Record<DropdownKey, MobileSection[]> = {
         { title: 'Video tutorials', description: 'Watch the workflow, then build it', href: '/resource-video-tutorial' },
         { title: 'Webinars and events', description: 'Live sessions and replays', href: '/resource-webinar-and-events' },
         { title: 'Glossary', description: 'Media and streaming terms, defined', href: '/resource-glossary' },
-        { title: 'Blog and insights', description: 'Operations, productivity, growth', href: '/resource-blogs-and-insights' },
+        { title: 'Blog', description: 'Operations, productivity, growth', href: '/blog' },
       ],
     },
     {
