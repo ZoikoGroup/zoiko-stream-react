@@ -18,7 +18,7 @@ const DIRECTORY = [
   { title: 'Video Tutorials', desc: 'Watch the workflow, then build it', href: '/resource-video-tutorial', icon: Video },
   { title: 'Webinars & Events', desc: 'Live sessions and replays', href: '/resource-webinar-and-events', icon: Sparkles },
   { title: 'Glossary', desc: 'Media and streaming terms defined', href: '/resource-glossary', icon: Tag },
-  { title: 'Blog & Insights', desc: 'Operations, productivity, growth', href: '/resource-blogs-and-insights', icon: FileText },
+  { title: 'Blog', desc: 'Operations, productivity, growth', href: '/blog', icon: FileText },
   { title: 'Case Studies', desc: 'How real teams operate ZoikoStream', href: '/resource-case-studies', icon: FileText },
   { title: 'System Status', desc: 'Live uptime and incident history', href: '/resource-system-status', icon: Gauge },
   { title: 'Changelog', desc: 'Every shipped change, dated', href: '/resource-change-log', icon: BookOpen },

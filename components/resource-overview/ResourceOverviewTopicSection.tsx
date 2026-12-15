@@ -51,7 +51,7 @@ const LEARN_ITEMS = [
     description: 'Editorial and expert perspectives across product, engineering, media operations, and industry topics.',
     actionText: 'Read insights →',
     image: thumb6,
-    href: '/resource-blogs-and-insights',
+    href: '/blog',
   },
 ];
 
