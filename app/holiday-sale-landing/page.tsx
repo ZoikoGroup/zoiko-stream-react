@@ -10,9 +10,9 @@ import NewsletterSection from '@/components/black-friday/NewsletterSection';
 import { poppins } from '@/components/holiday-sale/shared';
 
 export const metadata: Metadata = {
-  title: 'New Year 2027 Managed Live Events — 25% Off Management Fees | Zoiko Stream',
+  title: 'Live Event Management Offer: Save 25% | ZoikoStream',
   description:
-    'Kick off 2027 with broadcast-grade managed live events from Zoiko Stream. New clients save 25% on Zoiko-owned event management fees when booking by 14 Feb 2027.',
+    'Save 25% on the qualifying event management fee with ZoikoStream Live Events. Explore live event management solutions and discover the promotional offer.',
 };
 
 export default function HolidaySaleLandingPage() {
