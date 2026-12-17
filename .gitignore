@@ -16,6 +16,8 @@
 # next.js
 /.next/
 /out/
+# CI deploy copy of /out (Jenkins) — must be ignored or Tailwind scans its HTML
+/site_output/
 
 # production
 /build
