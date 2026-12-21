@@ -1,4 +1,5 @@
 import HomePage from "./home/page";
+import HolidaySalePopup from "@/components/holiday-sale/HolidaySalePopup";
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -6,6 +7,10 @@ export const metadata: Metadata = {
 };
 export default function page(){
 return (
-  <HomePage/>
+  <>
+    <HomePage/>
+    {/* Holiday Sale popup: homepage only, shown on every visit/refresh (dismissal is not remembered). */}
+    <HolidaySalePopup/>
+  </>
 )
 }
