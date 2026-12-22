@@ -26,6 +26,8 @@ import Actions from "./parts/Actions";
 import { isSafeHref } from "./parts/actionUtils";
 import { NestedLayers, createLayerStack } from "./parts/nested";
 import { markPrivacyNoticeSeen } from "./parts/privacyNotice";
+import useVoice from "./voice/useVoice";
+import { MicButton, VoiceStatus } from "./voice/VoiceUI";
 import { ConversationItems, IdleBanner, RateLimitBanner, StatePanel } from "./parts/Conversation";
 import { OFFLINE_TEXT, OFFLINE_TITLE, QUICK_FLOWS, useOnline } from "./parts/conversationKit";
 
@@ -179,6 +181,8 @@ function HeroArt() {
 export default function GuidePage({
   embedded = false, links: linkOverrides, openHref = null, request = null,
   mode = "page", onMinimize = null, onToggleMax = null, onClose = null,
+  // The launcher's overlay keeps this page mounted while hidden: it says when it is on screen.
+  voiceActive = true,
 }) {
   const compact = mode === "popup";
   const links = linkOverrides || {};
@@ -342,9 +346,9 @@ export default function GuidePage({
     return undefined;
   };
 
-  const submit = (e) => {
-    e.preventDefault();
-    const text = draft.trim();
+  // One path for typed and spoken messages.
+  const sendText = (raw) => {
+    const text = (raw || "").trim();
     if (!text || state.sending || !canType) return;
     setDraft("");
     perform(() =>
@@ -353,6 +357,13 @@ export default function GuidePage({
       }),
     );
   };
+  const submit = (e) => {
+    e.preventDefault();
+    sendText(draft);
+  };
+
+  // Voice: dictate a message; hear a reply by pressing the speaker under it (never automatic).
+  const voice = useVoice({ onTranscript: sendText, active: voiceActive });
 
   // Composer autogrow: 52 px -> 144 px, then scroll inside.
   useEffect(() => {
@@ -599,6 +610,7 @@ export default function GuidePage({
                   )}
                   {ready && (
                     <ConversationItems
+                      voice={voice}
                       g={g}
                       directRoutes={directRoutes}
                       online={online}
@@ -667,6 +679,7 @@ export default function GuidePage({
                   <Paperclip aria-hidden="true" />
                 </button>
               </div>
+              <MicButton voice={voice} />
               <button
                 type="submit"
                 className="zgp-send"
@@ -676,6 +689,7 @@ export default function GuidePage({
                 <SendHorizontal aria-hidden="true" />
               </button>
             </form>
+            <VoiceStatus voice={voice} />
             <p className="zgp-disclaimer" id="zgp-disclaimer">
               <Info aria-hidden="true" />
               This chatbot provides public information and viewer help for Zoiko Stream. For account-specific issues,
